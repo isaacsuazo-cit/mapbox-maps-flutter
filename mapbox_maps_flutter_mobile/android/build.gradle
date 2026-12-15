@@ -1,16 +1,8 @@
 group 'com.mapbox.maps.mapbox_maps'
 version '1.0.0'
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.10.1'
-    }
-}
+// No plugin-owned AGP classpath: the host app provides it. Pinning it here
+// forced AGP 8.10.1 onto the build classpath even when the app ran AGP 9.x.
 
 rootProject.allprojects {
     repositories {
@@ -33,6 +25,15 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
+
+// Kotlin is built into AGP 9+ unless the app opts out with
+// android.builtInKotlin=false (Flutter's migration default), in which case the
+// 'kotlin-android' plugin must still be applied explicitly, as for AGP < 9.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
+def builtInKotlin = (project.findProperty('android.builtInKotlin') ?: 'true').toString().toBoolean()
+if (agpMajor < 9 || !builtInKotlin) {
+    apply plugin: 'kotlin-android'
+}
 
 android {
     compileSdk flutter.compileSdkVersion

@@ -1,5 +1,12 @@
 ### main
 
+### 3.37.1+android.1 (BipBip android-only fork)
+
+* Android-only. iOS and web implementations are not registered, and the iOS sources are removed. BipBip uses Google Maps on iOS.
+* Drops the plugin-owned AGP 8.10.1 classpath so the host app's toolchain is used.
+* Applies `kotlin-android` when the host keeps `android.builtInKotlin=false` or runs AGP below 9.
+* The facade depends on the mobile and platform-interface packages by relative path, so the fork resolves as a git dependency without a pub workspace.
+
 ### 3.37.1
 
 ### 3.37.0
