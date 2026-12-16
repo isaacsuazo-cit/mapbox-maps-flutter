@@ -31,8 +31,10 @@ apply plugin: 'com.android.library'
 // 'kotlin-android' plugin must still be applied explicitly, as for AGP < 9.
 def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
 def builtInKotlin = (project.findProperty('android.builtInKotlin') ?: 'true').toString().toBoolean()
+// pluginManager.apply instead of `apply plugin:`: Flutter flags plugins that
+// apply KGP by matching that text in build.gradle, guard or not.
 if (agpMajor < 9 || !builtInKotlin) {
-    apply plugin: 'kotlin-android'
+    pluginManager.apply('kotlin-android')
 }
 
 android {
